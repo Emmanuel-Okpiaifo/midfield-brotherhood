@@ -23,9 +23,9 @@ and replace the PDF file (keep the same name, or update the link in index.html a
 
 ## Music, sound and reading experience
 
-Welcome choice: on each new visit a full screen welcome offers "Read with music" (recommended, best with headphones) or "Read in silence". The choice is saved in the browser (localStorage) and the music can be switched on or off at any time from the music player in the bottom right corner (bottom centre on phones).
+Welcome choice: on each new visit a small dialog offers "Read with music" (recommended, best with headphones) or "Read in silence". The choice is saved in the browser (localStorage) and the music can be switched on or off at any time from the music card in the bottom left corner.
 
-Background music plays the artists' official uploads through the YouTube IFrame Player API (youtube-nocookie.com). No audio is downloaded or hosted in this repository. The player is modelled on the one on Take Over My Legs: a pill with a round play and pause button, a "Now playing" label with the song name and a small equaliser, plus a video card (200 by 113 pixels) with mute and next buttons. Tapping the song name shows or hides the card, and the card tucks itself away after the first few page turns while the music keeps playing, as it does on Take Over My Legs. Note: YouTube's player rules ask for a visible player of at least 200 by 200 pixels; this compact card follows the Take Over My Legs design instead.
+Background music plays the artists' official uploads through the YouTube IFrame Player API (youtube-nocookie.com). No audio is downloaded or hosted in this repository. YouTube's rules require the player to stay visible and at least 200 by 200 pixels while it plays, so the music card shows the video while music is on and folds away when it is paused.
 
 | Song | Artist | Official source (YouTube, label distributed) | Spotify |
 |---|---|---|---|
@@ -35,12 +35,18 @@ Background music plays the artists' official uploads through the YouTube IFrame 
 
 If YouTube cannot load, the card falls back to the official Spotify embed (full songs for signed in Spotify users, 30 second previews otherwise).
 
-Page turn sound: real recorded paper page flips from the RPG Audio pack by Kenney (https://kenney.nl/assets/rpg-audio), released under CC0 1.0 (public domain dedication, licence text in audio/LICENSE-kenney-rpg-audio.txt). Files used: bookFlip1, bookFlip2 and bookFlip3 (audio/flip-1.mp3, flip-2.mp3, flip-3.mp3) and bookOpen for the hard covers (audio/cover-open.mp3); about 16 KB in total. Processing: leading silence trimmed, peak normalised to minus 1.5 dBFS, gentle high pass (90 Hz) and low pass (9.5 kHz) to soften them, 70 ms fade out, mono 64 kbps MP3. Each turn picks a different take at random with slight pitch (plus or minus 6 percent) and level variation, played softly through Web Audio at the moment the page starts to turn. Switch it off with the book button in the control dock; the choice is remembered.
+Page turn sound: audio/page-flip.mp3 (about 5 KB) was generated from filtered noise for this edition (script: tools/audio/make_flip.py in the study workspace) and is released under CC0 1.0 (public domain dedication). It plays on every page turn and can be switched off with the book button on the music card.
 
-## Look and feel
+## Fast delivery through ImageKit
 
-Background: a blurred night stadium built from "2026 FIFA World Cup Match 4, United States v Paraguay (stadium 3 hours before)" by Alexis Doine, CC0, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:2026_FIFA_World_Cup_Match_4,_United_States_v_Paraguay_(stadium_3_hours_before).jpg), darkened and pre blurred into bg/stadium-1920.webp and bg/stadium-900.webp (about 41 KB together). It drifts slowly, follows the mouse slightly on desktop, and sits under a vignette and floodlight glow drawn in CSS. Motion is switched off for readers who ask for reduced motion.
+The PDF and the page images are served from ImageKit (https://ik.imagekit.io/emmzy26/football-study/), with the copies in this repository kept as the fallback.
 
-Typography: Anton, Barlow and Barlow Condensed (latin subsets, self hosted in fonts/), all under the SIL Open Font License 1.1, matching the study.
+PDF: https://ik.imagekit.io/emmzy26/football-study/From-Locker-Room-Isolation-to-Midfield-Brotherhood.pdf (the download button adds ik-attachment=true so it downloads instead of opening in a tab).
 
-Controls: the top bar and the floating control dock fade after a few quiet seconds and come back on any movement, tap or key press.
+Pages: one master JPEG per page (1653 by 2339, rendered at 200 dpi) in /football-study/pages/p-01.jpg to p-36.jpg. Each page image carries a srcset of ImageKit transformations at 600, 828, 1080, 1240 and 1654 pixels wide, for example https://ik.imagekit.io/emmzy26/football-study/pages/p-01.jpg?tr=w-1080,f-auto,q-auto. f-auto sends WebP (or AVIF when that is switched on for the account) to browsers that accept it, and q-auto tunes the quality. The sizes attribute follows the real page width, so the browser fetches the width that matches the screen and pixel density. The current page, the one before it and the next four are loaded ahead of time.
+
+Background: /football-study/bg/stadium-1920.webp and stadium-900.webp through ImageKit with f-auto,q-auto.
+
+Fallback: a tiny probe image is requested from ImageKit on load. If it fails (or takes more than 8 seconds), the page switches the images, the background and the PDF link to the copies in this repository (pages/w828, w1240, w1654 WebP, then pages/p-NN.jpg). A single page that fails on ImageKit also falls back on its own.
+
+To refresh after a new PDF, upload the new page JPEGs and PDF to the same ImageKit paths (overwrite), then update the repository copies as described above.

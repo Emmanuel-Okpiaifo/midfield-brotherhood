@@ -9,7 +9,9 @@
 <meta name="description" content="The 2026 FIFA World Cup and the Christian Revival in Elite Football. An independent study by Emmanuel Okpiaifo, public edition.">
 <meta property="og:title" content="From Locker-Room Isolation to Midfield Brotherhood">
 <meta property="og:description" content="The 2026 FIFA World Cup and the Christian Revival in Elite Football. Independent study, public edition.">
-<meta property="og:image" content="pages/p-01.jpg">
+<meta property="og:image" content="https://ik.imagekit.io/emmzy26/football-study/pages/p-01.jpg?tr=w-1200,q-80">
+<link rel="preconnect" href="https://ik.imagekit.io">
+<link rel="dns-prefetch" href="https://ik.imagekit.io">
 <link rel="preload" as="script" href="vendor/page-flip.browser.js">
 <link rel="preload" as="font" type="font/woff2" href="fonts/Anton-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/BarlowCondensed-600.woff2" crossorigin>
@@ -29,10 +31,13 @@ body{margin:0;color:#fff;font-family:var(--sans);overscroll-behavior:none;height
 button{font-family:inherit}
 /* night stadium scene */
 #scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--night)}
-#bg{position:absolute;inset:-6%;background:#0b1622 url(bg/stadium-1920.webp) center 40%/cover no-repeat;
+#bg{position:absolute;inset:-6%;background:#0b1622 url(https://ik.imagekit.io/emmzy26/football-study/bg/stadium-1920.webp?tr=f-auto,q-auto) center 40%/cover no-repeat;
   transform:translate3d(calc(var(--px,0)*-18px),calc(var(--py,0)*-12px),0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 #bg i{position:absolute;inset:0;background:inherit;animation:drift 60s ease-in-out infinite alternate;will-change:transform}
-@media (max-width:900px){#bg{background-image:url(bg/stadium-900.webp)}}
+@media (max-width:900px){#bg{background-image:url(https://ik.imagekit.io/emmzy26/football-study/bg/stadium-900.webp?tr=f-auto,q-auto)}}
+.noik #welcome .cov{background-image:url(pages/w828/p-01.webp)}
+.noik #bg{background-image:url(bg/stadium-1920.webp)}
+@media (max-width:900px){.noik #bg{background-image:url(bg/stadium-900.webp)}}
 @keyframes drift{0%{transform:scale(1.04) translate3d(-1.2%,0,0)}100%{transform:scale(1.12) translate3d(1.2%,-1%,0)}}
 #scene .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,15,24,.45) 0%,rgba(13,27,42,.18) 45%,rgba(7,15,24,.78) 100%)}
 #scene .flood{position:absolute;inset:0;background:radial-gradient(38% 30% at 8% -4%,rgba(255,236,196,.30),transparent 70%),radial-gradient(38% 30% at 92% -4%,rgba(255,236,196,.30),transparent 70%),radial-gradient(55% 42% at 50% 52%,rgba(255,244,222,.10),transparent 72%);animation:breathe 9s ease-in-out infinite alternate}
@@ -134,7 +139,7 @@ body.idle #tip{opacity:0}
 #welcome.out{opacity:0;pointer-events:none}
 #welcome .w{margin:auto;display:flex;align-items:center;gap:44px;max-width:900px;width:100%;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-#welcome .cov{flex:none;width:250px;aspect-ratio:620/877;background:#fff url(pages/w828/p-01.webp) center/cover;border-radius:3px;transform:perspective(900px) rotateY(12deg);
+#welcome .cov{flex:none;width:250px;aspect-ratio:620/877;background:#fff url(https://ik.imagekit.io/emmzy26/football-study/pages/p-01.jpg?tr=w-520,f-auto,q-auto) center/cover;border-radius:3px;transform:perspective(900px) rotateY(12deg);
   box-shadow:-18px 30px 60px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.3),0 0 120px rgba(255,236,196,.12)}
 #welcome .txt{flex:1;min-width:0;max-width:470px}
 #welcome .kick{font:600 12px/1.3 var(--cond);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
@@ -206,7 +211,7 @@ noscript a{color:var(--gold)}
   <div class="brand"><span class="k">Emmanuel Okpiaifo · Independent study</span><span class="t">From Locker-Room Isolation <span>to Midfield Brotherhood</span></span></div>
   <div class="actions">
     <button class="ib icon" id="fs" type="button" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
-    <a class="ib" id="dl" aria-label="Download PDF" href="From-Locker-Room-Isolation-to-Midfield-Brotherhood.pdf" download="From-Locker-Room-Isolation-to-Midfield-Brotherhood.pdf" target="_blank" rel="noopener" type="application/pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="lbl">Download PDF</span><span class="short">PDF</span></a>
+    <a class="ib" id="dl" aria-label="Download PDF" href="https://ik.imagekit.io/emmzy26/football-study/From-Locker-Room-Isolation-to-Midfield-Brotherhood.pdf?ik-attachment=true" data-local="From-Locker-Room-Isolation-to-Midfield-Brotherhood.pdf" download="From-Locker-Room-Isolation-to-Midfield-Brotherhood.pdf" target="_blank" rel="noopener" type="application/pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="lbl">Download PDF</span><span class="short">PDF</span></a>
   </div>
 </header>
 <div id="stage"><div id="wrap"><div id="book"></div></div></div>
@@ -265,6 +270,10 @@ noscript a{color:var(--gold)}
 <script src="vendor/page-flip.browser.js"></script>
 <script>
 (function(){
+/* ImageKit health: if the CDN cannot be reached, fall back to the copies in this repository */
+(function(){var t=new Image(),done=false;function bad(){if(done)return;done=true;document.documentElement.classList.add('noik');var a=document.getElementById('dl');a.href=a.getAttribute('data-local');
+  if(window.__fbNoIK)window.__fbNoIK()}
+  t.onload=function(){done=true};t.onerror=bad;setTimeout(function(){if(!t.complete)bad()},8000);t.src='https://ik.imagekit.io/emmzy26/football-study/pages/p-01.jpg?tr=w-40,q-30'})();
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var isIOS=/iP(hone|ad|od)/.test(navigator.platform)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 
@@ -365,16 +374,23 @@ var dpr=Math.min(window.devicePixelRatio||1,3);
 function pad(i){return String(i).padStart(2,'0')}
 var imgs=[], size=1240;
 function pickSize(pageW){var need=pageW*dpr;return need<=800?828:(need<=1200?1240:1654)}
+// Pages are served by ImageKit (resized, WebP or AVIF where the browser takes it, quality tuned automatically),
+// with the WebP and JPG copies in this repository as the fallback.
+var IK='https://ik.imagekit.io/emmzy26/football-study/', WIDTHS=[600,828,1080,1240,1654], ikOK=true, sizesAttr='620px';
+function ikUrl(i,w){return IK+'pages/p-'+pad(i)+'.jpg?tr=w-'+w+',f-auto,q-auto'}
 function srcFor(i){return 'pages/w'+size+'/p-'+pad(i)+'.webp'}
-function setImg(i){var im=imgs[i-1];if(!im)return;var s=srcFor(i);if(im.dataset.s===s)return;
+function setImg(i){var im=imgs[i-1];if(!im)return;
+  if(ikOK&&!im.dataset.f){if(im.dataset.ik)return;im.dataset.ik=1;im.sizes=sizesAttr;im.srcset=WIDTHS.map(function(w){return ikUrl(i,w)+' '+w+'w'}).join(', ');im.src=ikUrl(i,size);return}
+  var s=srcFor(i);if(im.dataset.s===s)return;
   // never downgrade an image that is already loaded at a larger size
   if(im.dataset.w&&(+im.dataset.w)>=size&&im.complete)return;
   im.dataset.s=s;im.dataset.w=size;im.src=s}
 for(var i=1;i<=N;i++){var d=document.createElement('div');d.className='page';if(i===1||i===N)d.dataset.density='hard';
   var im=new Image();im.alt='Page '+i+' of '+N;im.decoding='async';im.draggable=false;im.width=620;im.height=877;
-  (function(im,i){im.onerror=function(){if(!im.dataset.f){im.dataset.f=1;im.src='pages/p-'+pad(i)+'.jpg'}}})(im,i);
+  (function(im,i){im.onerror=function(){if(!im.dataset.f){im.dataset.f=1;im.removeAttribute('srcset');im.removeAttribute('sizes');im.dataset.s=srcFor(i);im.src=im.dataset.s}else if(im.dataset.f==='1'){im.dataset.f=2;im.src='pages/p-'+pad(i)+'.jpg'}}})(im,i);
   d.appendChild(im);book.appendChild(d);imgs.push(im)}
-function preload(cur){for(var j=Math.max(1,cur-1);j<=Math.min(N,cur+3);j++)setImg(j)}
+window.__fbNoIK=function(){ikOK=false;imgs.forEach(function(im,k){if(im.dataset.ik&&!(im.complete&&im.naturalWidth)){im.dataset.f=1;im.removeAttribute('srcset');im.removeAttribute('sizes');im.dataset.s=srcFor(k+1);im.src=im.dataset.s}})};
+function preload(cur){for(var j=Math.max(1,cur-1);j<=Math.min(N,cur+4);j++)setImg(j)}
 
 var flip=null, spread=false, lastKey='', FLIP_MS=620;
 function layout(){
@@ -383,6 +399,7 @@ function layout(){
   var pageW = spread ? Math.min(h*R, w/2) : Math.min(h*R, w);
   wrap.style.width=Math.floor(spread?pageW*2:pageW)+'px';
   var ns=pickSize(pageW); if(ns>size||!lastKey){size=ns}
+  sizesAttr=Math.ceil(pageW)+'px';imgs.forEach(function(im){if(im.dataset.ik&&!im.dataset.f&&im.sizes!==sizesAttr)im.sizes=sizesAttr});
   if(flip){var s=flip.getSettings(); s.minWidth = spread ? 100 : 100000; // force single page mode when narrow
     // same turn speed on every screen: StPageFlip scales duration by travel distance (capped at 1000 px)
     s.flippingTime = Math.round(FLIP_MS / Math.min(1, (2*pageW)/1000));
@@ -405,7 +422,7 @@ function fallbackList(err){
   if(err&&window.console)console.warn('Flipbook unavailable, showing page list:',err);
   try{if(flip)flip.destroy()}catch(e){}
   flip=null;document.body.classList.add('list');
-  book.removeAttribute('style');book.className='';book.innerHTML='';size=pickSize(Math.min(900,stage.clientWidth));
+  book.removeAttribute('style');book.className='';book.innerHTML='';size=pickSize(Math.min(900,stage.clientWidth));sizesAttr='(max-width:900px) 100vw, 900px';imgs.forEach(function(im){if(im.dataset.ik)im.sizes=sizesAttr});
   imgs.forEach(function(im,k){var d=document.createElement('div');d.className='page';im.removeAttribute('style');im.loading=k<3?'eager':'lazy';setImg(k+1);d.appendChild(im);book.appendChild(d)});
 }
 
