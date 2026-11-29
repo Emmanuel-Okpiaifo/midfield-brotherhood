@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From Locker-Room Isolation to Midfield Brotherhood · Emmanuel Okpiaifo</title>
+<meta name="description" content="The 2026 FIFA World Cup and the Christian Revival in Elite Football. An independent study by Emmanuel Okpiaifo, public edition.">
+<meta property="og:title" content="From Locker-Room Isolation to Midfield Brotherhood">
+<meta property="og:description" content="The 2026 FIFA World Cup and the Christian Revival in Elite Football. Independent study, public edition.">
+<meta property="og:image" content="pages/p-01.jpg">
+<style>
+:root{--ink:#0D1B2A;--accent:#E8432D;--gold:#F6B81A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 30%,#1d2d40,#0D1B2A 70%);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}
+.brand{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:14px;line-height:1.15}
+.brand span{color:var(--accent)}
+.brand small{display:block;font-weight:500;letter-spacing:.02em;text-transform:none;opacity:.7;font-size:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;border:0;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:rgba(255,255,255,.1)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#stage{display:flex;align-items:center;justify-content:center;padding:4px 10px 0;height:calc(100% - 150px)}
+#wrap{margin:0 auto}
+.page{background:#fff}
+.page img{width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none}
+footer{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px}
+#count{min-width:110px;text-align:center;font-variant-numeric:tabular-nums;opacity:.85;font-size:14px}
+.hint{text-align:center;font-size:12px;opacity:.55;padding-bottom:8px}
+@media (max-width:600px){.brand small{display:none}.btn{padding:9px 12px;font-size:13px}#stage{height:calc(100% - 140px)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">From Locker-Room Isolation <span>to Midfield Brotherhood</span><small>Emmanuel Okpiaifo · Independent study · Public edition</small></div>
+  <a class="btn" href="From-Locker-Room-Isolation-to-Midfield-Brotherhood.pdf" download>&#8681; Download PDF</a>
+</header>
+<div id="stage"><div id="wrap"><div id="book"></div></div></div>
+<footer>
+  <button class="btn ghost" id="prev" aria-label="Previous page">&#8592;</button>
+  <div id="count" aria-live="polite"></div>
+  <button class="btn ghost" id="next" aria-label="Next page">&#8594;</button>
+</footer>
+<div class="hint">Drag a corner, swipe, or use the arrow keys to turn pages</div>
+
+<script src="vendor/page-flip.browser.js"></script>
+<script>
+const N=36, book=document.getElementById('book');
+for(let i=1;i<=N;i++){const d=document.createElement('div');d.className='page';if(i===1||i===N)d.dataset.density='hard';
+  const im=new Image();im.alt='Page '+i;im.loading=i<=4?'eager':'lazy';im.src='pages/p-'+String(i).padStart(2,'0')+'.jpg';d.appendChild(im);book.appendChild(d);}
+const stage=document.getElementById('stage');
+function fit(){const h=stage.clientHeight-8,w=stage.clientWidth-8,r=620/877;
+  const spread=w>h*r*1.25; const maxW=spread?h*2*r:h*r; document.getElementById('wrap').style.width=Math.floor(Math.min(w,maxW))+'px';}
+fit(); window.addEventListener('resize',fit);
+const flip=new St.PageFlip(book,{width:620,height:877,size:'stretch',minWidth:260,maxWidth:1000,minHeight:368,maxHeight:1414,
+  showCover:true,maxShadowOpacity:0.45,mobileScrollSupport:false,usePortrait:true,autoSize:true});
+flip.loadFromHTML(document.querySelectorAll('#book .page'));
+const cnt=document.getElementById('count');
+function upd(){const i=flip.getCurrentPageIndex()+1, o=flip.getOrientation();
+  cnt.textContent=(o==='landscape'&&i>1&&i<N)?('Pages '+i+' & '+Math.min(i+1,N)+' of '+N):('Page '+i+' of '+N);}
+flip.on('flip',upd);flip.on('changeOrientation',upd);upd();
+document.getElementById('prev').onclick=()=>flip.flipPrev();
+document.getElementById('next').onclick=()=>flip.flipNext();
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')flip.flipPrev();if(e.key==='ArrowRight')flip.flipNext();});
+</script>
+</body>
+</html>
