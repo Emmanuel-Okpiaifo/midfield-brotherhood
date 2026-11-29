@@ -122,8 +122,10 @@ body.idle #tip{opacity:0}
   transition:transform .4s ease,opacity .4s ease;transform-origin:100% 100%}
 .player-frame{width:200px;height:113px;border-radius:7px;overflow:hidden;background:#000}
 .player-frame iframe{display:block;width:200px;height:113px;border:0}
-.player-card.spotify .player-frame{display:none}
-#spslot iframe{display:block;width:min(300px,calc(100vw - 2rem));height:80px;border:0;border-radius:10px}
+.player-card.unavail .player-frame,.player-card.unavail .prow{display:none}
+.music.unavail .eq{display:none}
+.music.unavail .np,.music.unavail .mx{display:none}
+.music-toggle[disabled]{opacity:.4;cursor:default}
 .prow{display:flex;align-items:center;gap:6px;margin-top:6px}
 .prow .src{flex:1;min-width:0;font:600 10px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-left:2px}
 .prow button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation}
@@ -279,7 +281,6 @@ noscript a{color:var(--gold)}
 <div class="music pre collapsed" id="music" role="region" aria-label="Background music">
   <div class="player-card" id="pcard">
     <div class="player-frame" id="ytbox"><div id="ytp"></div></div>
-    <div id="spslot"></div>
     <div id="mhint">Tap play on the video to start the music.</div>
     <div class="prow"><span class="src">Official audio · YouTube</span>
       <button id="mmute" type="button" aria-label="Mute music" aria-pressed="false" title="Mute"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg></button>
@@ -328,12 +329,12 @@ var fx=(function(){var AC=window.AudioContext||window.webkitAudioContext,ctx=nul
   return {unlock:unlock,flip:play,get on(){return on},set:function(v){on=v;store.set('fb-sfx',v?'on':'off')},get count(){return count},get state(){return ctx?ctx.state:(els.f1?'html':'none')},get ready(){return !!(buf.f1&&buf.f2&&buf.f3)}}})();
 
 /* Background music: official YouTube uploads in a visible mini player, styled like Take Over My Legs. */
-var TRACKS=[{id:'KyHM10YgMqU',t:'Up There',a:'Reggie Dartey & OBED',sp:'7GCFklemYQConlzYjkv15J'},
-  {id:'46R6_CVLz58',t:'Over',a:'Bridge Music',sp:'5vrl5DchHxFCkXWNRTZeRF'},
-  {id:'CEpqWflUnMk',t:'Vulnerable',a:'Bridge Music feat. Reggie Dartey & AP',sp:'0ePEyXlPEvDA93MiF9wRjx'}];
-var music=null;music=(function(){var root=document.getElementById('music'),card=document.getElementById('pcard'),hint=document.getElementById('mhint'),slot=document.getElementById('spslot'),
+var TRACKS=[{id:'KyHM10YgMqU',t:'Up There',a:'Reggie Dartey & OBED'},
+  {id:'46R6_CVLz58',t:'Over',a:'Bridge Music'},
+  {id:'CEpqWflUnMk',t:'Vulnerable',a:'Bridge Music feat. Reggie Dartey & AP'}];
+var music=null;music=(function(){var root=document.getElementById('music'),card=document.getElementById('pcard'),hint=document.getElementById('mhint'),
   bPlay=document.getElementById('mplay'),bNext=document.getElementById('mnext'),bMute=document.getElementById('mmute'),bMeta=document.getElementById('mmeta'),bCol=document.getElementById('mcollapse'),title=document.getElementById('mtitle'),bSfx=document.getElementById('msfx');
-  var player=null,ready=false,want=false,loading=false,errs=0,spotify=false,spIdx=0,muted=store.get('fb-mute','0')==='1',pref=store.get('fb-music','on'),checkT=null,lastState=-1;
+  var player=null,ready=false,want=false,loading=false,errs=0,unavailable=false,muted=store.get('fb-mute','0')==='1',pref=store.get('fb-music','on'),checkT=null,lastState=-1;
   function setTitle(i){var k=TRACKS[i]||TRACKS[0];title.textContent=k.t+', '+k.a}
   function collapse(v){root.classList.toggle('collapsed',v);bMeta.setAttribute('aria-expanded',v?'false':'true');cardState()}
   // on phones mute and next sit in the bar so the video card can stay small and clear of the book
@@ -343,34 +344,35 @@ var music=null;music=(function(){var root=document.getElementById('music'),card=
   function cardState(){var o=!root.classList.contains('collapsed')&&!root.classList.contains('pre');document.body.classList.toggle('card-open',o);document.body.classList.toggle('card-hint',o&&hint.classList.contains('show'))}
   if(window.MutationObserver)new MutationObserver(function(){cardState()}).observe(hint,{attributes:true,attributeFilter:['class']});
   function reveal(){root.classList.remove('pre');cardState()}
-  function playing(){return (lastState===1||lastState===3)||(spotify&&want)}
+  function playing(){return !unavailable&&(lastState===1||lastState===3)}
   function ui(){var p=playing();root.classList.toggle('playing',p);bPlay.setAttribute('aria-label',p?'Pause music':'Play music');bPlay.setAttribute('aria-pressed',p?'true':'false');
     bMute.setAttribute('aria-pressed',muted?'true':'false');bMute.setAttribute('aria-label',muted?'Unmute music':'Mute music');
     bSfx.setAttribute('aria-pressed',fx.on?'true':'false');bSfx.setAttribute('aria-label',fx.on?'Turn page sound off':'Turn page sound on')}
   function load(){if(loading||window.YT&&window.YT.Player)return;loading=true;
     var prevCb=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){if(prevCb)try{prevCb()}catch(e){}create()};
-    var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.async=true;sc.onerror=function(){toSpotify()};document.head.appendChild(sc);
-    setTimeout(function(){if(!ready&&!spotify&&want)toSpotify()},12000)}
+    var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.async=true;sc.onerror=function(){fail()};document.head.appendChild(sc);
+    setTimeout(function(){if(!ready&&!unavailable&&want)fail()},12000)}
   function create(){try{player=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',width:200,height:113,videoId:TRACKS[0].id,
       playerVars:{playlist:TRACKS.map(function(x){return x.id}).join(','),loop:1,playsinline:1,rel:0,controls:1,modestbranding:1,fs:0,origin:location.origin},
       events:{onReady:function(){ready=true;try{player.setVolume(22)}catch(e){};if(muted)player.mute();if(want)play(true)},
         onStateChange:function(e){lastState=e.data;if(e.data===1)hint.classList.remove('show');
           try{var i=player.getPlaylistIndex();if(i>=0)setTitle(i)}catch(x){}ui()},
-        onError:function(){errs++;if(errs>=TRACKS.length){toSpotify();return}try{player.nextVideo()}catch(e){}}}})}catch(e){toSpotify()}}
-  function toSpotify(){if(spotify)return;spotify=true;try{if(player&&player.destroy)player.destroy()}catch(e){}
-    card.classList.add('spotify');spSet(0);reveal();collapse(false);hint.textContent='Press play in the Spotify player. Without a Spotify login it plays 30 second previews.';hint.classList.add('show');ui()}
-  function spSet(i){spIdx=(i+TRACKS.length)%TRACKS.length;setTitle(spIdx);slot.innerHTML='<iframe title="Spotify player" allow="autoplay; encrypted-media" loading="lazy" src="https://open.spotify.com/embed/track/'+TRACKS[spIdx].sp+'?utm_source=generator&theme=0"></iframe>'}
+        onError:function(){errs++;if(errs>=TRACKS.length){fail();return}try{player.nextVideo()}catch(e){}}}})}catch(e){fail()}}
+  // YouTube only: if it cannot load, say so in the card and leave reading untouched
+  function fail(){if(unavailable)return;unavailable=true;want=false;clearTimeout(checkT);try{if(player&&player.destroy)player.destroy()}catch(e){}
+    card.classList.add('unavail');root.classList.add('unavail');title.textContent='Music unavailable right now';hint.textContent='Music unavailable right now. Reading is not affected.';hint.classList.add('show');
+    bPlay.disabled=true;bPlay.setAttribute('aria-label','Music unavailable');reveal();collapse(true);ui()}
   function play(fromReady){want=true;store.set('fb-music','on');pref='on';if(music)music.used=true;reveal();
-    if(spotify){if(!slot.firstChild)spSet(spIdx);collapse(false);ui();return}
+    if(unavailable){ui();return}
     if(!fromReady&&!autoDone)collapse(false);
     if(!ready){load();ui();return}
     try{player.playVideo()}catch(e){}
     clearTimeout(checkT);checkT=setTimeout(function(){if(want&&lastState!==1&&lastState!==3){hint.textContent='Tap play on the video to start the music.';hint.classList.add('show');collapse(false)}},2500);ui()}
   function pause(){want=false;store.set('fb-music','off');pref='off';hint.classList.remove('show');
-    if(spotify){slot.innerHTML='';ui();return}
+    if(unavailable){ui();return}
     try{player&&player.pauseVideo()}catch(e){};ui()}
   bPlay.addEventListener('click',function(e){e.stopPropagation();fx.unlock();if(playing())pause();else play()});
-  bNext.addEventListener('click',function(e){e.stopPropagation();fx.unlock();if(spotify){spSet(spIdx+1);return}want=true;store.set('fb-music','on');if(!ready){play();return}try{player.nextVideo()}catch(x){}});
+  bNext.addEventListener('click',function(e){e.stopPropagation();fx.unlock();if(unavailable)return;want=true;store.set('fb-music','on');if(!ready){play();return}try{player.nextVideo()}catch(x){}});
   bMute.addEventListener('click',function(e){e.stopPropagation();muted=!muted;store.set('fb-mute',muted?'1':'0');try{player&&(muted?player.mute():player.unMute())}catch(x){}ui()});
   bMeta.addEventListener('click',function(e){e.stopPropagation();collapse(!root.classList.contains('collapsed'))});
   bCol.addEventListener('click',function(e){e.stopPropagation();collapse(true)});
@@ -394,7 +396,7 @@ var music=null;music=(function(){var root=document.getElementById('music'),card=
   document.getElementById('wMusic').addEventListener('click',function(e){e.stopPropagation();fx.unlock();play();closeWel(e.detail===0)});
   document.getElementById('wSilent').addEventListener('click',function(e){e.stopPropagation();fx.unlock();want=false;pref='off';store.set('fb-music','off');if(music)music.used=true;reveal();collapse(true);ui();closeWel(e.detail===0)});
   wel.addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('wSilent').click()}});
-  return {welcomeShown:!seen,play:play,pause:pause,turned:turned,used:false,get state(){return lastState},get ready(){return ready},get want(){return want},get spotify(){return spotify},get muted(){return muted},get player(){return player}}})();
+  return {welcomeShown:!seen,play:play,pause:pause,turned:turned,used:false,get state(){return lastState},get ready(){return ready},get want(){return want},get unavailable(){return unavailable},get muted(){return muted},get player(){return player}}})();
 
 /* Idle: the top bar and control dock fade after a few quiet seconds and return on any movement */
 var idleT=null,dockEl=document.getElementById('dock'),hudEl=document.getElementById('hud');

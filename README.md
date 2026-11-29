@@ -27,13 +27,13 @@ Welcome choice: on each new visit a full screen welcome offers "Read with music"
 
 Background music plays the artists' official uploads through the YouTube IFrame Player API (youtube-nocookie.com). No audio is downloaded or hosted in this repository. The player is modelled on the one on Take Over My Legs: a pill with a round play and pause button, a "Now playing" label with the song name and a small equaliser, plus a video card (200 by 113 pixels) with mute and next buttons. Tapping the song name shows or hides the card, and the card tucks itself away after the first few page turns while the music keeps playing, as it does on Take Over My Legs. Note: YouTube's player rules ask for a visible player of at least 200 by 200 pixels; this compact card follows the Take Over My Legs design instead.
 
-| Song | Artist | Official source (YouTube, label distributed) | Spotify |
-|---|---|---|---|
-| Up There | Reggie Dartey & OBED | https://www.youtube.com/watch?v=KyHM10YgMqU (Reggie Dartey Topic, provided to YouTube by Universal Music Group, Minstrel Records) | https://open.spotify.com/track/7GCFklemYQConlzYjkv15J |
-| Over | Bridge Music | https://www.youtube.com/watch?v=46R6_CVLz58 (Bridge Music Topic, provided to YouTube by Minstrel Records) | https://open.spotify.com/track/5vrl5DchHxFCkXWNRTZeRF |
-| Vulnerable | Bridge Music feat. Reggie Dartey & AP | https://www.youtube.com/watch?v=CEpqWflUnMk (Bridge Music Topic, provided to YouTube by Minstrel Records) | https://open.spotify.com/track/0ePEyXlPEvDA93MiF9wRjx |
+| Song | Artist | Official source (YouTube, label distributed) |
+|---|---|---|
+| Up There | Reggie Dartey & OBED | https://www.youtube.com/watch?v=KyHM10YgMqU (Reggie Dartey Topic, provided to YouTube by Universal Music Group, Minstrel Records) |
+| Over | Bridge Music | https://www.youtube.com/watch?v=46R6_CVLz58 (Bridge Music Topic, provided to YouTube by Minstrel Records) |
+| Vulnerable | Bridge Music feat. Reggie Dartey & AP | https://www.youtube.com/watch?v=CEpqWflUnMk (Bridge Music Topic, provided to YouTube by Minstrel Records) |
 
-If YouTube cannot load, the card falls back to the official Spotify embed (full songs for signed in Spotify users, 30 second previews otherwise).
+Music plays through YouTube only. If YouTube cannot load, the music card shows "Music unavailable right now" and reading carries on as normal.
 
 Page turn sound: real recorded paper page flips from the RPG Audio pack by Kenney (https://kenney.nl/assets/rpg-audio), released under CC0 1.0 (public domain dedication, licence text in audio/LICENSE-kenney-rpg-audio.txt). Files used: bookFlip1, bookFlip2 and bookFlip3 (audio/flip-1.mp3, flip-2.mp3, flip-3.mp3) and bookOpen for the hard covers (audio/cover-open.mp3); about 16 KB in total. Processing: leading silence trimmed, peak normalised to minus 1.5 dBFS, gentle high pass (90 Hz) and low pass (9.5 kHz) to soften them, 70 ms fade out, mono 64 kbps MP3. Each turn picks a different take at random with slight pitch (plus or minus 6 percent) and level variation, played softly through Web Audio at the moment the page starts to turn. Switch it off with the book button in the control dock; the choice is remembered.
 
