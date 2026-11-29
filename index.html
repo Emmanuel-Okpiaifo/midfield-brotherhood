@@ -75,7 +75,11 @@ header{flex:none;display:flex;align-items:center;justify-content:space-between;g
 #music .mrow2 a{color:inherit}
 #music.min{width:auto}#music.min .bar{flex-wrap:nowrap}#music.min #mtitle,#music.min .mrow2,#music.min #mnext{display:none}
 @media (max-width:600px){#music{left:calc(8px + var(--sal));bottom:calc(96px + var(--sab))}#music .mrow2{display:none}#music.min .mrow2{display:none}}
-@media (max-height:520px){#music{bottom:auto;top:calc(6px + var(--sat))}}
+@media (max-height:520px){#music{bottom:auto;top:calc(6px + var(--sat))}
+  #music:not(.min){width:auto;display:grid;grid-template-columns:200px 150px;grid-template-rows:auto 1fr;column-gap:8px}
+  #music:not(.min) #ytbox{grid-column:1;grid-row:1/3;margin:0}#music:not(.min) #ytbox.off{grid-row:auto}
+  #music:not(.min) #mhint{grid-column:2;grid-row:1}#music:not(.min) .bar{grid-column:2;grid-row:2;align-self:end}
+  #music:not(.min) .mrow2{display:none}}
 #book{touch-action:none}
 .page{background:#fff}
 .page img{width:100%;height:100%;display:block;object-fit:contain;background:#fff;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
