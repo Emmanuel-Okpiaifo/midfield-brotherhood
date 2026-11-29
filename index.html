@@ -202,9 +202,9 @@ body.idle #tip{opacity:0}
   #zreset{top:calc(var(--top) + var(--sat) + 2px)}
 }
 /* phones in portrait: mute and next live in the bar, and the book moves up above the open video card */
-@media (max-width:699px) and (orientation:portrait){body.card-open{--bot:274px}.prow{display:none}.music-bar{padding-right:5px}.music-meta{flex:1 1 auto;max-width:none}}
+@media (max-width:699px) and (orientation:portrait){body.card-open{--bot:274px}body.card-open.card-hint{--bot:318px}.prow{display:none}.music-bar{padding-right:5px}.music-meta{flex:1 1 auto;max-width:none}}
 /* tablets in portrait: lift the book above the open video card */
-@media (min-width:700px) and (max-width:1100px) and (orientation:portrait){body.card-open{--bot:268px}}
+@media (min-width:700px) and (max-width:1100px) and (orientation:portrait){body.card-open{--bot:268px}body.card-open.card-hint{--bot:312px}}
 /* short landscape screens */
 @media (max-height:520px) and (min-width:500px){
   :root{--top:52px;--bot:64px}
@@ -340,7 +340,8 @@ var music=null;music=(function(){var root=document.getElementById('music'),card=
   var prow=card.querySelector('.prow'),barEl=root.querySelector('.music-bar'),phoneMQ=window.matchMedia?matchMedia('(max-width:699px) and (orientation:portrait)'):null;
   function place(){var ph=phoneMQ&&phoneMQ.matches;[bMute,bNext].forEach(function(b){b.classList.toggle('mx',!!ph);(ph?barEl:prow).appendChild(b)})}
   place();if(phoneMQ){if(phoneMQ.addEventListener)phoneMQ.addEventListener('change',place);else if(phoneMQ.addListener)phoneMQ.addListener(place)}
-  function cardState(){document.body.classList.toggle('card-open',!root.classList.contains('collapsed')&&!root.classList.contains('pre'))}
+  function cardState(){var o=!root.classList.contains('collapsed')&&!root.classList.contains('pre');document.body.classList.toggle('card-open',o);document.body.classList.toggle('card-hint',o&&hint.classList.contains('show'))}
+  if(window.MutationObserver)new MutationObserver(function(){cardState()}).observe(hint,{attributes:true,attributeFilter:['class']});
   function reveal(){root.classList.remove('pre');cardState()}
   function playing(){return (lastState===1||lastState===3)||(spotify&&want)}
   function ui(){var p=playing();root.classList.toggle('playing',p);bPlay.setAttribute('aria-label',p?'Pause music':'Play music');bPlay.setAttribute('aria-pressed',p?'true':'false');
