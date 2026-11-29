@@ -1,0 +1,16 @@
+{
+  "name": "From Locker-Room Isolation to Midfield Brotherhood",
+  "short_name": "Midfield Brotherhood",
+  "description": "An independent study by Emmanuel Okpiaifo on the 2026 FIFA World Cup and the Christian revival in elite football, as a flipbook.",
+  "start_url": "/midfield-brotherhood/",
+  "scope": "/midfield-brotherhood/",
+  "display": "standalone",
+  "background_color": "#070F18",
+  "theme_color": "#070F18",
+  "lang": "en",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
