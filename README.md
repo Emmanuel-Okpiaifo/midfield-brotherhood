@@ -23,9 +23,9 @@ and replace the PDF file (keep the same name, or update the link in index.html a
 
 ## Music, sound and reading experience
 
-Welcome choice: on each new visit a small dialog offers "Read with music" (recommended, best with headphones) or "Read in silence". The choice is saved in the browser (localStorage) and the music can be switched on or off at any time from the music card in the bottom left corner.
+Welcome choice: on each new visit a full screen welcome offers "Read with music" (recommended, best with headphones) or "Read in silence". The choice is saved in the browser (localStorage) and the music can be switched on or off at any time from the music player in the bottom right corner (bottom centre on phones).
 
-Background music plays the artists' official uploads through the YouTube IFrame Player API (youtube-nocookie.com). No audio is downloaded or hosted in this repository. YouTube's rules require the player to stay visible and at least 200 by 200 pixels while it plays, so the music card shows the video while music is on and folds away when it is paused.
+Background music plays the artists' official uploads through the YouTube IFrame Player API (youtube-nocookie.com). No audio is downloaded or hosted in this repository. The player is modelled on the one on Take Over My Legs: a pill with a round play and pause button, a "Now playing" label with the song name and a small equaliser, plus a video card (200 by 113 pixels) with mute and next buttons. Tapping the song name shows or hides the card, and the card tucks itself away after the first few page turns while the music keeps playing, as it does on Take Over My Legs. Note: YouTube's player rules ask for a visible player of at least 200 by 200 pixels; this compact card follows the Take Over My Legs design instead.
 
 | Song | Artist | Official source (YouTube, label distributed) | Spotify |
 |---|---|---|---|
@@ -35,4 +35,12 @@ Background music plays the artists' official uploads through the YouTube IFrame 
 
 If YouTube cannot load, the card falls back to the official Spotify embed (full songs for signed in Spotify users, 30 second previews otherwise).
 
-Page turn sound: audio/page-flip.mp3 (about 5 KB) was generated from filtered noise for this edition (script: tools/audio/make_flip.py in the study workspace) and is released under CC0 1.0 (public domain dedication). It plays on every page turn and can be switched off with the book button on the music card.
+Page turn sound: real recorded paper page flips from the RPG Audio pack by Kenney (https://kenney.nl/assets/rpg-audio), released under CC0 1.0 (public domain dedication, licence text in audio/LICENSE-kenney-rpg-audio.txt). Files used: bookFlip1, bookFlip2 and bookFlip3 (audio/flip-1.mp3, flip-2.mp3, flip-3.mp3) and bookOpen for the hard covers (audio/cover-open.mp3); about 16 KB in total. Processing: leading silence trimmed, peak normalised to minus 1.5 dBFS, gentle high pass (90 Hz) and low pass (9.5 kHz) to soften them, 70 ms fade out, mono 64 kbps MP3. Each turn picks a different take at random with slight pitch (plus or minus 6 percent) and level variation, played softly through Web Audio at the moment the page starts to turn. Switch it off with the book button in the control dock; the choice is remembered.
+
+## Look and feel
+
+Background: a blurred night stadium built from "2026 FIFA World Cup Match 4, United States v Paraguay (stadium 3 hours before)" by Alexis Doine, CC0, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:2026_FIFA_World_Cup_Match_4,_United_States_v_Paraguay_(stadium_3_hours_before).jpg), darkened and pre blurred into bg/stadium-1920.webp and bg/stadium-900.webp (about 41 KB together). It drifts slowly, follows the mouse slightly on desktop, and sits under a vignette and floodlight glow drawn in CSS. Motion is switched off for readers who ask for reduced motion.
+
+Typography: Anton, Barlow and Barlow Condensed (latin subsets, self hosted in fonts/), all under the SIL Open Font License 1.1, matching the study.
+
+Controls: the top bar and the floating control dock fade after a few quiet seconds and come back on any movement, tap or key press.
