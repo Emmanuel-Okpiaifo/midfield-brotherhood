@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://ik.imagekit.io/emmzy26/football-study/pages/p-01.jpg?tr=w-1200,q-80">
 <link rel="preconnect" href="https://ik.imagekit.io">
 <link rel="dns-prefetch" href="https://ik.imagekit.io">
+<link rel="preload" as="image" imagesrcset="https://ik.imagekit.io/emmzy26/football-study/pages/p-01.jpg?tr=w-600,f-auto,q-auto 600w, https://ik.imagekit.io/emmzy26/football-study/pages/p-01.jpg?tr=w-828,f-auto,q-auto 828w, https://ik.imagekit.io/emmzy26/football-study/pages/p-01.jpg?tr=w-1080,f-auto,q-auto 1080w, https://ik.imagekit.io/emmzy26/football-study/pages/p-01.jpg?tr=w-1240,f-auto,q-auto 1240w, https://ik.imagekit.io/emmzy26/football-study/pages/p-01.jpg?tr=w-1654,f-auto,q-auto 1654w" imagesizes="(max-width:699px) min(calc((100vh - 206px) * 0.707), calc(100vw - 28px)), min(calc((100vh - 164px) * 0.707), 50vw)" fetchpriority="high">
 <link rel="preload" as="script" href="vendor/page-flip.browser.js">
 <link rel="preload" as="font" type="font/woff2" href="fonts/Anton-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/BarlowCondensed-600.woff2" crossorigin>
@@ -386,11 +387,14 @@ function setImg(i){var im=imgs[i-1];if(!im)return;
   if(im.dataset.w&&(+im.dataset.w)>=size&&im.complete)return;
   im.dataset.s=s;im.dataset.w=size;im.src=s}
 for(var i=1;i<=N;i++){var d=document.createElement('div');d.className='page';if(i===1||i===N)d.dataset.density='hard';
-  var im=new Image();im.alt='Page '+i+' of '+N;im.decoding='async';im.draggable=false;im.width=620;im.height=877;
+  var im=new Image();im.alt='Page '+i+' of '+N;im.decoding='async';if(i===1){im.fetchPriority='high';im.setAttribute('fetchpriority','high')}im.draggable=false;im.width=620;im.height=877;
   (function(im,i){im.onerror=function(){if(!im.dataset.f){im.dataset.f=1;im.removeAttribute('srcset');im.removeAttribute('sizes');im.dataset.s=srcFor(i);im.src=im.dataset.s}else if(im.dataset.f==='1'){im.dataset.f=2;im.src='pages/p-'+pad(i)+'.jpg'}}})(im,i);
   d.appendChild(im);book.appendChild(d);imgs.push(im)}
 window.__fbNoIK=function(){ikOK=false;imgs.forEach(function(im,k){if(im.dataset.ik&&!(im.complete&&im.naturalWidth)){im.dataset.f=1;im.removeAttribute('srcset');im.removeAttribute('sizes');im.dataset.s=srcFor(k+1);im.src=im.dataset.s}})};
-function preload(cur){for(var j=Math.max(1,cur-1);j<=Math.min(N,cur+4);j++)setImg(j)}
+var farT=null;
+function preload(cur){for(var j=Math.max(1,cur-1);j<=Math.min(N,cur+2);j++)setImg(j);
+  // the pages after that load a moment later so they never compete with the page on screen
+  clearTimeout(farT);farT=setTimeout(function(){for(var j=cur+3;j<=Math.min(N,cur+4);j++)setImg(j)},cur<=1?1200:250)}
 
 var flip=null, spread=false, lastKey='', FLIP_MS=620;
 function layout(){
