@@ -37,7 +37,7 @@ header{flex:none;display:flex;align-items:center;justify-content:space-between;g
 #wrap.cf{transform:translateX(-25%)}#wrap.cb{transform:translateX(25%)}
 @media (prefers-reduced-motion:reduce){#wrap{transition:none}}
 /* welcome choice */
-#welcome{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal));background:rgba(8,16,26,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:1;transition:opacity .35s ease}
+#welcome{position:fixed;inset:0;z-index:40;display:flex;padding:calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal));background:rgba(8,16,26,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:1;transition:opacity .35s ease}
 #welcome[hidden]{display:none}
 #welcome.out{opacity:0;pointer-events:none}
 #welcome{overflow:auto}
@@ -276,7 +276,7 @@ try{
   if(!window.St||!St.PageFlip)throw new Error('StPageFlip did not load');
   flip=new St.PageFlip(book,{width:620,height:877,size:'stretch',minWidth:100,maxWidth:1200,minHeight:100,maxHeight:1700,
     showCover:true,maxShadowOpacity:0.5,mobileScrollSupport:false,usePortrait:true,autoSize:true,swipeDistance:30,flippingTime:FLIP_MS,
-    useMouseEvents:true,showPageCorners:true,disableFlipByClick:true});
+    useMouseEvents:true,showPageCorners:true,disableFlipByClick:false});
   flip.loadFromHTML(document.querySelectorAll('#book .page'));
   flip.on('flip',function(e){preload(e.data+1);upd()});
   flip.on('changeOrientation',function(){upd();center(false)});
