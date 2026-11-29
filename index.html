@@ -96,6 +96,24 @@ button{font-family:inherit}
 #tip{position:fixed;z-index:11;left:50%;bottom:calc(78px + var(--sab));transform:translateX(-50%);font:600 12px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap;transition:opacity .8s;pointer-events:none}
 #tip.gone{opacity:0}
 body.idle #hud,body.idle #dock{opacity:.08}
+/* zoom layer: a sharp copy of the open pages that can be pinched, scrolled and dragged; page turning is off while it is shown */
+#zoom{position:fixed;inset:0;z-index:9;display:none;overflow:hidden;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#zoom.drag{cursor:grabbing}
+body.zoomed #zoom{display:block}
+body.zoomed #wrap{visibility:hidden}
+body.zoomed #tip{opacity:0}
+#zc{position:absolute;transform-origin:0 0;display:flex;will-change:transform;box-shadow:0 38px 70px -10px rgba(0,0,0,.85),0 14px 28px rgba(0,0,0,.55)}
+#zc.anim{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+#zc img{flex:1 1 0;min-width:0;height:100%;display:block;background:#fff;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+#zreset{position:fixed;z-index:13;top:calc(var(--top) + var(--sat) + 4px);left:50%;transform:translateX(-50%);display:none;align-items:center;gap:8px;height:44px;padding:0 16px 0 14px;border-radius:999px;cursor:pointer;
+  color:#fff;font:600 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;background:rgba(8,16,26,.78);border:1px solid rgba(246,184,26,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 26px rgba(0,0,0,.45);touch-action:manipulation}
+#zreset b{color:var(--gold);font-weight:700}
+#zreset svg{width:18px;height:18px}
+body.zoomed #zreset{display:inline-flex}
+body.zoomed #hud{background:linear-gradient(180deg,rgba(7,15,24,.9),rgba(7,15,24,.55) 70%,transparent);padding-bottom:12px}
+body.zoomed.idle #hud,body.zoomed.idle #dock{opacity:.08}
+#dock .zb{display:grid}
+#zin[disabled],#zout[disabled]{opacity:.3}
 body.idle #tip{opacity:0}
 /* music player, modelled on Take Over My Legs */
 .music{position:fixed;z-index:30;right:calc(16px + var(--sar));bottom:calc(18px + var(--sab));display:flex;flex-direction:column;align-items:flex-end;gap:10px;transition:opacity .4s}
@@ -108,22 +126,24 @@ body.idle #tip{opacity:0}
 #spslot iframe{display:block;width:min(300px,calc(100vw - 2rem));height:80px;border:0;border-radius:10px}
 .prow{display:flex;align-items:center;gap:6px;margin-top:6px}
 .prow .src{flex:1;min-width:0;font:600 10px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-left:2px}
-.prow button{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation}
-.prow button svg{width:15px;height:15px}
+.prow button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation}
+.prow button svg,.music-bar .mx svg{width:15px;height:15px}
+.music-bar .mx{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation}
 #mmute .off{display:none}#mmute[aria-pressed=true] .on{display:none}#mmute[aria-pressed=true] .off{display:block}
 #mhint{display:none;max-width:200px;margin-top:6px;font:500 12px/1.35 var(--sans);color:var(--gold)}
 #mhint.show{display:block}
+.collapse::before{content:"";position:absolute;inset:-8px}
 .collapse{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(246,184,26,.5);background:var(--ink);color:var(--gold);display:grid;place-items:center;cursor:pointer;padding:0}
 .collapse svg{width:16px;height:16px}
 .music.collapsed .player-card{transform:translateY(12px) scale(.6);opacity:0;pointer-events:none;height:0;padding:0;margin:0;border:0;overflow:hidden}
 .music-bar{display:flex;align-items:center;gap:10px;background:rgba(7,15,24,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border:1px solid rgba(246,184,26,.35);border-radius:999px;padding:5px 15px 5px 5px;max-width:calc(100vw - 24px);box-shadow:0 10px 28px rgba(0,0,0,.45)}
-.music-toggle{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--gold);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.music-toggle{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .music-toggle svg{width:18px;height:18px}
 .music-toggle .i-pause{display:none}
 .music.playing .music-toggle .i-pause{display:block}
 .music.playing .music-toggle .i-play{display:none}
-.music-meta{background:none;border:0;color:#fff;text-align:left;cursor:pointer;padding:0;min-width:0;display:flex;flex-direction:column;line-height:1.25;max-width:190px;touch-action:manipulation}
+.music-meta{background:none;border:0;color:#fff;text-align:left;cursor:pointer;padding:0;min-width:0;min-height:44px;justify-content:center;display:flex;flex-direction:column;line-height:1.25;max-width:190px;touch-action:manipulation}
 .music-meta .np{font:600 10.5px/1.3 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .music-meta .song{font:500 13px/1.3 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .music:not(.playing) .np::after{content:" (paused)";letter-spacing:.08em;text-transform:none;color:var(--muted)}
@@ -178,21 +198,28 @@ body.idle #tip{opacity:0}
   .music{right:auto;left:50%;transform:translateX(-50%);bottom:calc(72px + var(--sab));align-items:center}
   .player-card{transform-origin:50% 100%}
   #tip{display:none}
+  #dock .zb{display:none}
+  #zreset{top:calc(var(--top) + var(--sat) + 2px)}
 }
+/* phones in portrait: mute and next live in the bar, and the book moves up above the open video card */
+@media (max-width:699px) and (orientation:portrait){body.card-open{--bot:274px}.prow{display:none}.music-bar{padding-right:5px}.music-meta{flex:1 1 auto;max-width:none}}
+/* tablets in portrait: lift the book above the open video card */
+@media (min-width:700px) and (max-width:1100px) and (orientation:portrait){body.card-open{--bot:268px}}
 /* short landscape screens */
 @media (max-height:520px) and (min-width:500px){
-  :root{--top:42px;--bot:60px}
+  :root{--top:52px;--bot:64px}
   #hud{padding-top:calc(6px + var(--sat))}
   .brand .k{display:none}.brand .t{font-size:14px;-webkit-line-clamp:1}
-  .ib{height:36px;min-width:36px}.ib.icon{width:36px}
+  .ib{height:44px;min-width:44px}.ib.icon{width:44px}
   #dock{left:calc(12px + var(--sal));transform:none;bottom:calc(6px + var(--sab));padding:3px}
-  #dock button{width:40px;height:40px}
+  #dock button{width:44px;height:44px}
   #count{min-width:96px;font-size:12px}
   .music{left:auto;transform:none;right:calc(12px + var(--sar));bottom:calc(6px + var(--sab));align-items:flex-end}
-  .music-toggle{width:38px;height:38px}
+  .music-toggle{width:44px;height:44px}
   .music-meta{max-width:140px}
   .player-card{transform-origin:100% 100%}
   #tip{display:none}
+  #dock .zb{display:none}
 }
 /* fallback: plain scrollable page list */
 body.list{overflow:auto;height:auto;min-height:100vh}
@@ -217,12 +244,16 @@ noscript a{color:var(--gold)}
 </header>
 <div id="stage"><div id="wrap"><div id="book"></div></div></div>
 <noscript><p>This flipbook needs JavaScript. <a href="From-Locker-Room-Isolation-to-Midfield-Brotherhood.pdf">Open the PDF</a> instead.</p></noscript>
+<div id="zoom" aria-hidden="true"><div id="zc"></div></div>
+<button id="zreset" type="button" aria-label="Reset zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><b id="zpct">100%</b> Reset zoom</button>
 <div id="tip">Swipe, drag a corner, or use the arrow keys</div>
 <nav id="dock" aria-label="Page controls">
   <button id="prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div id="count" aria-live="polite"></div>
   <button id="next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <span class="sep" aria-hidden="true"></span>
+  <button id="zout" class="zb" type="button" aria-label="Zoom out" title="Zoom out (minus key)" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg></button>
+  <button id="zin" class="zb" type="button" aria-label="Zoom in" title="Zoom in (plus key, Ctrl or Cmd and scroll, double click)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></button>
   <button id="msfx" type="button" aria-label="Page turn sound" aria-pressed="true" title="Page turn sound"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/><path d="M3 3l18 18"/></svg></button>
 </nav>
 
@@ -304,8 +335,13 @@ var music=null;music=(function(){var root=document.getElementById('music'),card=
   bPlay=document.getElementById('mplay'),bNext=document.getElementById('mnext'),bMute=document.getElementById('mmute'),bMeta=document.getElementById('mmeta'),bCol=document.getElementById('mcollapse'),title=document.getElementById('mtitle'),bSfx=document.getElementById('msfx');
   var player=null,ready=false,want=false,loading=false,errs=0,spotify=false,spIdx=0,muted=store.get('fb-mute','0')==='1',pref=store.get('fb-music','on'),checkT=null,lastState=-1;
   function setTitle(i){var k=TRACKS[i]||TRACKS[0];title.textContent=k.t+', '+k.a}
-  function collapse(v){root.classList.toggle('collapsed',v);bMeta.setAttribute('aria-expanded',v?'false':'true')}
-  function reveal(){root.classList.remove('pre')}
+  function collapse(v){root.classList.toggle('collapsed',v);bMeta.setAttribute('aria-expanded',v?'false':'true');cardState()}
+  // on phones mute and next sit in the bar so the video card can stay small and clear of the book
+  var prow=card.querySelector('.prow'),barEl=root.querySelector('.music-bar'),phoneMQ=window.matchMedia?matchMedia('(max-width:699px) and (orientation:portrait)'):null;
+  function place(){var ph=phoneMQ&&phoneMQ.matches;[bMute,bNext].forEach(function(b){b.classList.toggle('mx',!!ph);(ph?barEl:prow).appendChild(b)})}
+  place();if(phoneMQ){if(phoneMQ.addEventListener)phoneMQ.addEventListener('change',place);else if(phoneMQ.addListener)phoneMQ.addListener(place)}
+  function cardState(){document.body.classList.toggle('card-open',!root.classList.contains('collapsed')&&!root.classList.contains('pre'))}
+  function reveal(){root.classList.remove('pre');cardState()}
   function playing(){return (lastState===1||lastState===3)||(spotify&&want)}
   function ui(){var p=playing();root.classList.toggle('playing',p);bPlay.setAttribute('aria-label',p?'Pause music':'Play music');bPlay.setAttribute('aria-pressed',p?'true':'false');
     bMute.setAttribute('aria-pressed',muted?'true':'false');bMute.setAttribute('aria-label',muted?'Unmute music':'Mute music');
@@ -438,7 +474,7 @@ try{
     showCover:true,maxShadowOpacity:0.5,mobileScrollSupport:false,usePortrait:true,autoSize:true,swipeDistance:30,flippingTime:FLIP_MS,
     useMouseEvents:true,showPageCorners:true,disableFlipByClick:false});
   flip.loadFromHTML(document.querySelectorAll('#book .page'));
-  flip.on('flip',function(e){preload(e.data+1);upd()});
+  flip.on('flip',function(e){preload(e.data+1);upd();if(window.__fbZoom&&__fbZoom.on)__fbZoom.close()});
   flip.on('changeOrientation',function(){upd();center(false)});
   flip.on('changeState',function(e){var st=e.data;
     if(st==='flipping'&&lastState!=='flipping'){var ci=flip.getCurrentPageIndex();fx.flip(ci===0||ci>=N-1);music.turned();tipEl.classList.add('gone')}
@@ -450,23 +486,115 @@ try{
 
 // Quick taps: StPageFlip ignores taps shorter than its swipe timeout, so handle them here.
 // Tap the right half to go forward and the left half to go back.
-var tp=null;
+/* Zoom: pinch, double tap, Ctrl or Cmd and scroll, double click, buttons and the + - 0 keys. 1x to 4x.
+   While zoomed a copy of the open pages sits above the book, so dragging pans and never turns a page. */
+var zoom=(function(){var el=document.getElementById('zoom'),zc=document.getElementById('zc'),bR=document.getElementById('zreset'),pct=document.getElementById('zpct'),
+  bIn=document.getElementById('zin'),bOut=document.getElementById('zout'),MAX=4;
+  var on=false,s=1,tx=0,ty=0,L=0,T=0,W=0,H=0,pages=[],hdT=null,gest=null,lastTapT=0,lastTap=null;
+  function vis(){var i=flip.getCurrentPageIndex();if(flip.getOrientation()!=='landscape')return [i];if(i===0)return [0];if(i>=N-1)return [N-1];var a=(i%2===1)?i:i-1;return [a,Math.min(a+1,N-1)]}
+  function rectOf(){var items=[].slice.call(book.querySelectorAll('.stf__item')).filter(function(e){return getComputedStyle(e).display!=='none'}).map(function(e){return e.getBoundingClientRect()}).filter(function(r){return r.width>10});
+    if(!items.length)return book.getBoundingClientRect();var l=Math.min.apply(0,items.map(function(r){return r.left})),t=Math.min.apply(0,items.map(function(r){return r.top})),r=Math.max.apply(0,items.map(function(r){return r.right})),b=Math.max.apply(0,items.map(function(r){return r.bottom}));return {left:l,top:t,width:r-l,height:b-t}}
+  function area(){return stage.getBoundingClientRect()}
+  function open(){if(on||!flip||flip.getState()!=='read')return false;pages=vis();var r=rectOf();
+    // keep the page shape exact: width follows height times the page ratio
+    H=r.height;W=H*R*pages.length;L=r.left+(r.width-W)/2;T=r.top;
+    zc.innerHTML='';pages.forEach(function(k){var src=imgs[k];var im=new Image();im.alt='';im.decoding='async';im.src=src.currentSrc||src.src;im.dataset.w=curW(src);zc.appendChild(im)});
+    zc.style.left=L+'px';zc.style.top=T+'px';zc.style.width=W+'px';zc.style.height=H+'px';
+    s=1;tx=0;ty=0;on=true;document.body.classList.add('zoomed');el.setAttribute('aria-hidden','false');
+    try{flip.userStop({x:0,y:0},true)}catch(e){}return true}
+  function curW(im){var m=(im.currentSrc||im.src||'').match(/tr=w-(\d+)/);return m?+m[1]:(im.naturalWidth||1000)}
+  function close(){if(!on)return;on=false;s=1;tx=0;ty=0;gest=null;clearTimeout(hdT);document.body.classList.remove('zoomed');el.setAttribute('aria-hidden','true');el.classList.remove('drag');zc.innerHTML='';ui();
+    setTimeout(function(){try{flip&&flip.userStop({x:0,y:0},true)}catch(e){}},320)}
+  function clampPan(){var a=area(),w=W*s,h=H*s;
+    if(w<=a.width)tx=a.left+(a.width-w)/2-L;else tx=Math.min(a.left-L,Math.max(a.right-L-w,tx));
+    if(h<=a.height)ty=a.top+(a.height-h)/2-T;else ty=Math.min(a.top-T,Math.max(a.bottom-T-h,ty))}
+  function apply(){zc.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+s+')';ui()}
+  function ui(){pct.textContent=Math.round(s*100)+'%';bOut.disabled=!on;bIn.disabled=s>=MAX-0.01}
+  function zoomTo(ns,px,py,animate){ns=Math.max(1,Math.min(MAX,ns));if(!on){if(ns<=1.001||!open())return}
+    var a=area();if(px==null){px=a.left+a.width/2;py=a.top+a.height/2}
+    tx=px-L-(px-L-tx)*(ns/s);ty=py-T-(py-T-ty)*(ns/s);s=ns;clampPan();zc.classList.toggle('anim',!!animate);apply();
+    if(s<=1.001&&!gest){if(animate)setTimeout(close,280);else close();return}hd()}
+  // sharper image once zoomed: the 200 dpi master up to 1654 px, the 300 dpi master at 2400 px
+  function hd(){clearTimeout(hdT);hdT=setTimeout(function(){if(!on)return;var dpr=Math.min(window.devicePixelRatio||1,3),need=(W/pages.length)*s*dpr;
+    [].forEach.call(zc.children,function(im,j){var k=pages[j],w=need<=1240?1240:(need<=1654?1654:2400);if(w<=(+im.dataset.w||0))return;
+      var url=!ikOK?'pages/w1654/p-'+pad(k+1)+'.webp':(w>1654?IK+'pages-hd/p-'+pad(k+1)+'.jpg?tr=w-2400,f-auto,q-auto':ikUrl(k+1,w));
+      if(!ikOK&&(+im.dataset.w||0)>=1654)return;
+      var n=new Image();n.onload=function(){if(on&&im.parentNode){im.src=url;im.dataset.w=ikOK?w:1654}};n.onerror=function(){if(w>1654&&ikOK){var f=ikUrl(k+1,1654),n2=new Image();n2.onload=function(){if(on&&im.parentNode){im.src=f;im.dataset.w=1654}};n2.src=f}};n.src=url})},160)}
+  // touch: pinch to zoom, one finger pans, double tap toggles. Window capture so the page curl never sees these touches.
+  function dist(a,b){return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+  function mid(a,b){return {x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2}}
+  function startFrom(t){if(t.length>=2){gest={pinch:true,d:dist(t[0],t[1])||1,m:mid(t[0],t[1]),s:s,tx:tx,ty:ty}}else if(t.length===1){gest={pinch:false,x:t[0].clientX,y:t[0].clientY,tx:tx,ty:ty,moved:false,t:Date.now()}}}
+  window.addEventListener('touchstart',function(e){var tg=e.target,inZ=on&&el.contains(tg),inB=!on&&book.contains(tg)&&e.touches.length>=2&&flip&&!document.body.classList.contains('list');
+    if(!inZ&&!inB)return;e.preventDefault();e.stopImmediatePropagation();
+    if(inB){tp=null;if(!open())return}
+    zc.classList.remove('anim');startFrom(e.touches)},{capture:true,passive:false});
+  window.addEventListener('touchmove',function(e){if(!gest)return;e.preventDefault();e.stopImmediatePropagation();var t=e.touches;
+    if(gest.pinch&&t.length>=2){var d=dist(t[0],t[1]),m=mid(t[0],t[1]),ns=Math.max(0.85,Math.min(MAX,gest.s*d/gest.d));
+      // scale about the starting midpoint and follow the fingers as they move
+      tx=m.x-L-(gest.m.x-L-gest.tx)*(ns/gest.s);ty=m.y-T-(gest.m.y-T-gest.ty)*(ns/gest.s);s=ns;if(s>=1)clampPan();apply()}
+    else if(!gest.pinch&&t.length===1){var dx=t[0].clientX-gest.x,dy=t[0].clientY-gest.y;if(Math.abs(dx)+Math.abs(dy)>6)gest.moved=true;tx=gest.tx+dx;ty=gest.ty+dy;clampPan();apply()}},{capture:true,passive:false});
+  function tend(e){if(!gest)return;e.stopImmediatePropagation();if(e.cancelable)e.preventDefault();var t=e.touches;
+    if(t.length>0){startFrom(t);return}
+    var g=gest;gest=null;
+    if(!g.pinch&&!g.moved&&Date.now()-g.t<300){var c=e.changedTouches[0],now=Date.now();
+      if(lastTap&&now-lastTapT<320&&Math.hypot(c.clientX-lastTap.x,c.clientY-lastTap.y)<40){lastTap=null;zoomTo(1,null,null,true);return}
+      lastTap={x:c.clientX,y:c.clientY};lastTapT=now}
+    if(s<1.02){zc.classList.add('anim');zoomTo(1,null,null,true)}else{clampPan();zc.classList.add('anim');apply();hd()}}
+  window.addEventListener('touchend',tend,{capture:true,passive:false});window.addEventListener('touchcancel',tend,{capture:true,passive:false});
+  // Safari gesture events: stop the browser zooming the whole page while pinching the book; on a Mac trackpad they drive the zoom
+  var gs=1;function onBook(t){return t&&(book.contains(t)||el.contains(t))}
+  document.addEventListener('gesturestart',function(e){if(!onBook(e.target))return;e.preventDefault();gs=s},{passive:false});
+  document.addEventListener('gesturechange',function(e){if(!onBook(e.target))return;e.preventDefault();if(!('ontouchstart' in window)&&e.scale)zoomTo(gs*e.scale,e.clientX,e.clientY)},{passive:false});
+  document.addEventListener('gestureend',function(e){if(onBook(e.target))e.preventDefault()},{passive:false});
+  // mouse: drag to pan, double click toggles
+  var md=null;el.addEventListener('pointerdown',function(e){if(e.pointerType==='touch')return;md={x:e.clientX,y:e.clientY,tx:tx,ty:ty};el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(x){}zc.classList.remove('anim')});
+  el.addEventListener('pointermove',function(e){if(!md)return;tx=md.tx+e.clientX-md.x;ty=md.ty+e.clientY-md.y;clampPan();apply()});
+  function mup(){if(!md)return;md=null;el.classList.remove('drag')}el.addEventListener('pointerup',mup);el.addEventListener('pointercancel',mup);
+  el.addEventListener('dblclick',function(e){e.preventDefault();zoomTo(1,null,null,true)});
+  // wheel: Ctrl or Cmd (and trackpad pinch) zooms over the book; plain wheel pans while zoomed
+  window.addEventListener('wheel',function(e){var t=e.target;if(!(book.contains(t)||el.contains(t)))return;
+    if(e.ctrlKey||e.metaKey){e.preventDefault();zc.classList.remove('anim');var f=Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*0.012);zoomTo(s*f,e.clientX,e.clientY);return}
+    if(on){e.preventDefault();tx-=e.deltaX;ty-=e.deltaY;clampPan();zc.classList.remove('anim');apply()}},{passive:false});
+  bIn.addEventListener('click',function(e){e.stopPropagation();zoomTo(s*1.5,null,null,true)});
+  bOut.addEventListener('click',function(e){e.stopPropagation();zoomTo(s/1.5,null,null,true)});
+  bR.addEventListener('click',function(e){e.stopPropagation();zoomTo(1,null,null,true)});
+  ui();
+  return {zoomTo:zoomTo,close:close,toggleAt:function(x,y){if(on)zoomTo(1,null,null,true);else zoomTo(2.5,x,y,true)},
+    get on(){return on},get s(){return s},get tx(){return tx},get ty(){return ty},get srcs(){return [].map.call(zc.children,function(i){return i.src})}}})();
+
+// Quick taps: StPageFlip ignores taps shorter than its swipe timeout, so handle them here.
+// Tap the right half to go forward and the left half to go back; a quick second tap zooms instead.
+var tp=null,tapT=null,lastTouchTap=null;
 book.addEventListener('touchstart',function(e){if(!flip||e.touches.length>1){tp=null;return}var t=e.changedTouches[0];tp={x:t.clientX,y:t.clientY,t:Date.now(),i:flip.getCurrentPageIndex()}},{passive:true});
 book.addEventListener('touchend',function(e){if(!flip||!tp)return;var t=e.changedTouches[0],d=tp;tp=null;
   if(Date.now()-d.t>450||Math.abs(t.clientX-d.x)>10||Math.abs(t.clientY-d.y)>10)return;
-  setTimeout(function(){if(!flip||flip.getState()!=='read'||flip.getCurrentPageIndex()!==d.i)return;
-    var r=book.getBoundingClientRect();if(d.x<r.left+r.width/2)flip.flipPrev();else flip.flipNext()},90)},{passive:true});
-var mp=null;
-book.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||!flip)return;mp={x:e.clientX,y:e.clientY,t:Date.now(),i:flip.getCurrentPageIndex()}});
+  var now=Date.now();if(lastTouchTap&&now-lastTouchTap.t<320&&Math.hypot(d.x-lastTouchTap.x,d.y-lastTouchTap.y)<40){clearTimeout(tapT);lastTouchTap=null;if(e.cancelable)e.preventDefault();zoom.toggleAt(d.x,d.y);return}
+  lastTouchTap={x:d.x,y:d.y,t:now};clearTimeout(tapT);
+  tapT=setTimeout(function(){if(!flip||zoom.on||flip.getState()!=='read'||flip.getCurrentPageIndex()!==d.i)return;
+    var r=book.getBoundingClientRect();if(d.x<r.left+r.width/2)flip.flipPrev();else flip.flipNext()},300)},{passive:false});
+// Mouse: a click turns the page (after a short wait in case it is a double click, which zooms)
+var mp=null,clickT=null,mdn=null;
+book.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||!flip)return;mp={x:e.clientX,y:e.clientY,t:Date.now(),i:flip.getCurrentPageIndex()};mdn=mp});
+// keep StPageFlip from turning on a plain click so a double click can zoom without turning first
+window.addEventListener('mouseup',function(e){var d=mdn;mdn=null;if(!d||!flip)return;if(Date.now()-d.t<450&&Math.abs(e.clientX-d.x)<=5&&Math.abs(e.clientY-d.y)<=5){e.stopImmediatePropagation();try{flip.userStop({x:0,y:0},true)}catch(x){}}},true);
 book.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse'||!flip||!mp)return;var d=mp;mp=null;
-  if(Date.now()-d.t>450||Math.abs(e.clientX-d.x)>6||Math.abs(e.clientY-d.y)>6)return;
-  setTimeout(function(){if(!flip||flip.getState()!=='read'||flip.getCurrentPageIndex()!==d.i)return;
-    var r=book.getBoundingClientRect();if(d.x<r.left+r.width/2)flip.flipPrev();else flip.flipNext()},90)});
-prev.onclick=function(){flip&&flip.flipPrev()};
-next.onclick=function(){flip&&flip.flipNext()};
-document.addEventListener('keydown',function(e){if(!flip)return;if(e.key==='ArrowLeft')flip.flipPrev();if(e.key==='ArrowRight')flip.flipNext();});
+  if(Date.now()-d.t>450||Math.abs(e.clientX-d.x)>5||Math.abs(e.clientY-d.y)>5)return;
+  clearTimeout(clickT);clickT=setTimeout(function(){if(!flip||zoom.on||flip.getState()!=='read'||flip.getCurrentPageIndex()!==d.i)return;
+    var r=book.getBoundingClientRect();if(d.x<r.left+r.width/2)flip.flipPrev();else flip.flipNext()},260)});
+book.addEventListener('dblclick',function(e){if(!flip)return;e.preventDefault();clearTimeout(clickT);zoom.toggleAt(e.clientX,e.clientY)});
+// page changes always reset the zoom first
+function go(dir){if(!flip)return;if(zoom.on)zoom.close();if(dir<0)flip.flipPrev();else flip.flipNext()}
+prev.onclick=function(){go(-1)};
+next.onclick=function(){go(1)};
+document.addEventListener('keydown',function(e){if(!flip)return;var tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return;
+  if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1);
+  else if(!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    if(e.key==='+'||e.key==='='){e.preventDefault();zoom.zoomTo(zoom.s*1.5,null,null,true)}
+    else if(e.key==='-'||e.key==='_'){e.preventDefault();zoom.zoomTo(zoom.s/1.5,null,null,true)}
+    else if(e.key==='0'){e.preventDefault();zoom.zoomTo(1,null,null,true)}
+    else if(e.key==='Escape'&&zoom.on){zoom.zoomTo(1,null,null,true)}}});
 
-var t=null;function relayout(){clearTimeout(t);t=setTimeout(layout,120)}
+var t=null;function relayout(){clearTimeout(t);t=setTimeout(function(){if(zoom.on)zoom.close();layout()},120)}
 window.addEventListener('resize',relayout);
 window.addEventListener('orientationchange',function(){setTimeout(layout,300)});
 if(window.visualViewport)visualViewport.addEventListener('resize',relayout);
@@ -477,7 +605,7 @@ var root=document.documentElement, fs=document.getElementById('fs');
 var canFS=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!!(root.requestFullscreen||root.webkitRequestFullscreen);
 if(canFS){fs.hidden=false;fs.onclick=function(){var el=document.fullscreenElement||document.webkitFullscreenElement;
   try{if(el){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{var p=(root.requestFullscreen||root.webkitRequestFullscreen).call(root);if(p&&p.catch)p.catch(function(){})}}catch(e){}}}
-window.__fb={get flip(){return flip},get size(){return size},get spread(){return spread},fx:fx,music:music};
+window.__fbZoom=zoom;window.__fb={get flip(){return flip},get size(){return size},get spread(){return spread},fx:fx,music:music,zoom:zoom};
 })();
 </script>
 </body>

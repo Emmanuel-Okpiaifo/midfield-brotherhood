@@ -58,3 +58,16 @@ Background: /football-study/bg/stadium-1920.webp and stadium-900.webp through Im
 Fallback: a tiny probe image is requested from ImageKit on load. If it fails (or takes more than 8 seconds), the page switches the images, the background and the PDF link to the copies in this repository (pages/w828, w1240, w1654 WebP, then pages/p-NN.jpg). A single page that fails on ImageKit also falls back on its own.
 
 To refresh after a new PDF, upload the new page JPEGs and PDF to the same ImageKit paths (overwrite), then update the repository copies as described above.
+
+## Zoom
+
+Every device can zoom from 1x to 4x.
+
+- Phones and tablets: pinch, double tap to zoom in or out, and drag with one finger to pan.
+- Desktop: the zoom buttons in the control dock, Ctrl or Cmd and scroll (or a trackpad pinch), double click, and drag to pan. Plain scrolling pans while zoomed.
+- Keys: + zooms in, minus zooms out, 0 resets (Escape also resets).
+
+While zoomed, a copy of the open page or spread sits above the book, so dragging and swiping pan instead of turning pages. Turning a page (buttons or arrow keys), rotating the device or tapping the Reset zoom pill returns to 1x. Once zoomed, sharper images load from ImageKit: the 200 dpi pages up to 1654 px wide, then 300 dpi masters (/football-study/pages-hd/p-NN.jpg, 2481 by 3508) at w-2400, with the repository WebP files as the fallback. Pinching the book never zooms the whole web page on iOS Safari (gesture events and touch-action are handled), while browser zoom still works everywhere else on the page.
+
+On phones in portrait, mute and next sit in the music bar and the book moves up while the video card is open, so the card never covers the pages.
+
