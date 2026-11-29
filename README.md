@@ -71,7 +71,7 @@ While zoomed, a copy of the open page or spread sits above the book, so dragging
 
 On phones in portrait, mute and next sit in the music bar and the book moves up while the video card is open, so the card never covers the pages.
 
-Page image URLs carry `v=38` (the 38 page edition with the front matter), so no cached copy of a 36 page image is ever reused.
+Page image URLs carry a cache version (`v=39`, the 38 page edition with the licence lines), so no stale cached copy is ever reused; bump it whenever the pages change.
 
 ## Sharing and search
 
