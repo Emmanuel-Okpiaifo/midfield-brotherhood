@@ -51,7 +51,7 @@ The PDF and the page images are served from ImageKit (https://ik.imagekit.io/emm
 
 PDF: https://ik.imagekit.io/emmzy26/football-study/From-Locker-Room-Isolation-to-Midfield-Brotherhood.pdf (the download button adds ik-attachment=true so it downloads instead of opening in a tab).
 
-Pages: one master JPEG per page (1653 by 2339, rendered at 200 dpi) in /football-study/pages/p-01.jpg to p-36.jpg. Each page image carries a srcset of ImageKit transformations at 600, 828, 1080, 1240 and 1654 pixels wide, for example https://ik.imagekit.io/emmzy26/football-study/pages/p-01.jpg?tr=w-1080,f-auto,q-auto. f-auto sends WebP (or AVIF when that is switched on for the account) to browsers that accept it, and q-auto tunes the quality. The sizes attribute follows the real page width, so the browser fetches the width that matches the screen and pixel density. The current page, the one before it and the next four are loaded ahead of time.
+Pages: one master JPEG per page (1653 by 2339, rendered at 200 dpi) in /football-study/pages/p-01.jpg to p-38.jpg. Each page image carries a srcset of ImageKit transformations at 600, 828, 1080, 1240 and 1654 pixels wide, for example https://ik.imagekit.io/emmzy26/football-study/pages/p-01.jpg?tr=w-1080,f-auto,q-auto. f-auto sends WebP (or AVIF when that is switched on for the account) to browsers that accept it, and q-auto tunes the quality. The sizes attribute follows the real page width, so the browser fetches the width that matches the screen and pixel density. The current page, the one before it and the next four are loaded ahead of time.
 
 Background: /football-study/bg/stadium-1920.webp and stadium-900.webp through ImageKit with f-auto,q-auto.
 
