@@ -3,65 +3,156 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D1B2A">
 <title>From Locker-Room Isolation to Midfield Brotherhood · Emmanuel Okpiaifo</title>
 <meta name="description" content="The 2026 FIFA World Cup and the Christian Revival in Elite Football. An independent study by Emmanuel Okpiaifo, public edition.">
 <meta property="og:title" content="From Locker-Room Isolation to Midfield Brotherhood">
 <meta property="og:description" content="The 2026 FIFA World Cup and the Christian Revival in Elite Football. Independent study, public edition.">
 <meta property="og:image" content="pages/p-01.jpg">
+<link rel="preload" as="script" href="vendor/page-flip.browser.js">
 <style>
-:root{--ink:#0D1B2A;--accent:#E8432D;--gold:#F6B81A}
+:root{--ink:#0D1B2A;--accent:#E8432D;--gold:#F6B81A;
+  --sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px)}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 30%,#1d2d40,#0D1B2A 70%);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}
-.brand{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:14px;line-height:1.15}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;height:100%}
+body{margin:0;background:radial-gradient(circle at 50% 30%,#1d2d40,#0D1B2A 70%) fixed #0D1B2A;color:#fff;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none;
+  display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;
+  padding:var(--sat) var(--sar) var(--sab) var(--sal)}
+header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
+.brand{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:14px;line-height:1.15;min-width:0}
 .brand span{color:var(--accent)}
 .brand small{display:block;font-weight:500;letter-spacing:.02em;text-transform:none;opacity:.7;font-size:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;border:0;cursor:pointer;white-space:nowrap}
-.btn.ghost{background:rgba(255,255,255,.1)}
+.actions{display:flex;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--accent);color:#fff;text-decoration:none;font:700 14px/1 inherit;font-family:inherit;
+  min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn.ghost{background:rgba(255,255,255,.12)}
+.btn[disabled]{opacity:.35;cursor:default}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-#stage{display:flex;align-items:center;justify-content:center;padding:4px 10px 0;height:calc(100% - 150px)}
+.btn[hidden]{display:none}
+.short{display:none}
+#stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 10px}
 #wrap{margin:0 auto}
+#book{touch-action:none}
 .page{background:#fff}
-.page img{width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none}
-footer{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px}
-#count{min-width:110px;text-align:center;font-variant-numeric:tabular-nums;opacity:.85;font-size:14px}
-.hint{text-align:center;font-size:12px;opacity:.55;padding-bottom:8px}
-@media (max-width:600px){.brand small{display:none}.btn{padding:9px 12px;font-size:13px}#stage{height:calc(100% - 140px)}}
+.page img{width:100%;height:100%;display:block;object-fit:contain;background:#fff;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+footer{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 10px 4px}
+#count{min-width:120px;text-align:center;font-variant-numeric:tabular-nums;opacity:.85;font-size:14px}
+.hint{flex:none;text-align:center;font-size:12px;opacity:.55;padding:0 10px 8px}
+@media (max-width:600px){.brand{font-size:12px}.brand small{display:none}.btn{font-size:13px;padding:0 12px}.btn .lbl{display:none}.btn .short{display:inline}header{padding:8px 12px}}
+@media (max-height:520px){header{padding:6px 12px}.brand small,.hint{display:none}footer{padding:4px}}
+/* fallback: plain scrollable page list */
+body.list{overflow:auto;height:auto;min-height:100vh}
+body.list #stage{display:block;padding:10px}
+body.list #wrap{width:auto!important;max-width:900px}
+body.list .page{margin:0 auto 14px;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+body.list .page img{height:auto}
+body.list footer,body.list .hint,body.list #fs{display:none}
+noscript p{text-align:center;padding:20px}
+noscript a{color:var(--gold)}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">From Locker-Room Isolation <span>to Midfield Brotherhood</span><small>Emmanuel Okpiaifo · Independent study · Public edition</small></div>
-  <a class="btn" href="From-Locker-Room-Isolation-to-Midfield-Brotherhood.pdf" download>&#8681; Download PDF</a>
+  <div class="actions">
+    <button class="btn ghost" id="fs" type="button" aria-label="Full screen" hidden>&#x26F6;</button>
+    <a class="btn" id="dl" aria-label="Download PDF" href="From-Locker-Room-Isolation-to-Midfield-Brotherhood.pdf" download="From-Locker-Room-Isolation-to-Midfield-Brotherhood.pdf" target="_blank" rel="noopener" type="application/pdf">&#8681;<span class="lbl"> Download PDF</span><span class="short">PDF</span></a>
+  </div>
 </header>
 <div id="stage"><div id="wrap"><div id="book"></div></div></div>
+<noscript><p>This flipbook needs JavaScript. <a href="From-Locker-Room-Isolation-to-Midfield-Brotherhood.pdf">Open the PDF</a> instead.</p></noscript>
 <footer>
-  <button class="btn ghost" id="prev" aria-label="Previous page">&#8592;</button>
+  <button class="btn ghost" id="prev" type="button" aria-label="Previous page">&#8592;</button>
   <div id="count" aria-live="polite"></div>
-  <button class="btn ghost" id="next" aria-label="Next page">&#8594;</button>
+  <button class="btn ghost" id="next" type="button" aria-label="Next page">&#8594;</button>
 </footer>
-<div class="hint">Drag a corner, swipe, or use the arrow keys to turn pages</div>
+<div class="hint">Swipe, tap the arrows, or use the arrow keys to turn pages</div>
 
 <script src="vendor/page-flip.browser.js"></script>
 <script>
-const N=36, book=document.getElementById('book');
-for(let i=1;i<=N;i++){const d=document.createElement('div');d.className='page';if(i===1||i===N)d.dataset.density='hard';
-  const im=new Image();im.alt='Page '+i;im.loading=i<=4?'eager':'lazy';im.src='pages/p-'+String(i).padStart(2,'0')+'.jpg';d.appendChild(im);book.appendChild(d);}
-const stage=document.getElementById('stage');
-function fit(){const h=stage.clientHeight-8,w=stage.clientWidth-8,r=620/877;
-  const spread=w>h*r*1.25; const maxW=spread?h*2*r:h*r; document.getElementById('wrap').style.width=Math.floor(Math.min(w,maxW))+'px';}
-fit(); window.addEventListener('resize',fit);
-const flip=new St.PageFlip(book,{width:620,height:877,size:'stretch',minWidth:260,maxWidth:1000,minHeight:368,maxHeight:1414,
-  showCover:true,maxShadowOpacity:0.45,mobileScrollSupport:false,usePortrait:true,autoSize:true});
-flip.loadFromHTML(document.querySelectorAll('#book .page'));
-const cnt=document.getElementById('count');
-function upd(){const i=flip.getCurrentPageIndex()+1, o=flip.getOrientation();
-  cnt.textContent=(o==='landscape'&&i>1&&i<N)?('Pages '+i+' & '+Math.min(i+1,N)+' of '+N):('Page '+i+' of '+N);}
-flip.on('flip',upd);flip.on('changeOrientation',upd);upd();
-document.getElementById('prev').onclick=()=>flip.flipPrev();
-document.getElementById('next').onclick=()=>flip.flipNext();
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')flip.flipPrev();if(e.key==='ArrowRight')flip.flipNext();});
+(function(){
+var N=36, R=620/877, book=document.getElementById('book'), stage=document.getElementById('stage'), wrap=document.getElementById('wrap');
+var dpr=Math.min(window.devicePixelRatio||1,3);
+function pad(i){return String(i).padStart(2,'0')}
+var imgs=[], size=1240;
+function pickSize(pageW){var need=pageW*dpr;return need<=800?828:(need<=1200?1240:1654)}
+function srcFor(i){return 'pages/w'+size+'/p-'+pad(i)+'.webp'}
+function setImg(i){var im=imgs[i-1];if(!im)return;var s=srcFor(i);if(im.dataset.s===s)return;
+  // never downgrade an image that is already loaded at a larger size
+  if(im.dataset.w&&(+im.dataset.w)>=size&&im.complete)return;
+  im.dataset.s=s;im.dataset.w=size;im.src=s}
+for(var i=1;i<=N;i++){var d=document.createElement('div');d.className='page';if(i===1||i===N)d.dataset.density='hard';
+  var im=new Image();im.alt='Page '+i+' of '+N;im.decoding='async';im.draggable=false;im.width=620;im.height=877;
+  (function(im,i){im.onerror=function(){if(!im.dataset.f){im.dataset.f=1;im.src='pages/p-'+pad(i)+'.jpg'}}})(im,i);
+  d.appendChild(im);book.appendChild(d);imgs.push(im)}
+function preload(cur){for(var j=Math.max(1,cur-1);j<=Math.min(N,cur+3);j++)setImg(j)}
+
+var flip=null, spread=false, lastKey='';
+function layout(){
+  var h=stage.clientHeight-8, w=stage.clientWidth-8; if(h<50||w<50)return;
+  spread = w >= 2*h*R*0.9;               // two pages fit at near full height
+  var pageW = spread ? Math.min(h*R, w/2) : Math.min(h*R, w);
+  wrap.style.width=Math.floor(spread?pageW*2:pageW)+'px';
+  var ns=pickSize(pageW); if(ns>size||!lastKey){size=ns}
+  if(flip){var s=flip.getSettings(); s.minWidth = spread ? 100 : 100000; // force single page mode when narrow
+    book.style.minWidth='0px';book.style.minHeight='0px';
+    try{flip.update()}catch(e){}
+    preload((flip.getCurrentPageIndex()||0)+1); upd()}
+  lastKey=w+'x'+h;
+}
+var cnt=document.getElementById('count'), prev=document.getElementById('prev'), next=document.getElementById('next');
+function upd(){if(!flip)return;var i=flip.getCurrentPageIndex()+1, two=flip.getOrientation()==='landscape';
+  cnt.textContent=(two&&i>1&&i<N)?('Pages '+i+' & '+Math.min(i+1,N)+' of '+N):('Page '+i+' of '+N);
+  prev.disabled=i<=1; next.disabled=i>=N}
+
+function fallbackList(err){
+  if(err&&window.console)console.warn('Flipbook unavailable, showing page list:',err);
+  try{if(flip)flip.destroy()}catch(e){}
+  flip=null;document.body.classList.add('list');
+  book.removeAttribute('style');book.className='';book.innerHTML='';size=pickSize(Math.min(900,stage.clientWidth));
+  imgs.forEach(function(im,k){var d=document.createElement('div');d.className='page';im.removeAttribute('style');im.loading=k<3?'eager':'lazy';setImg(k+1);d.appendChild(im);book.appendChild(d)});
+}
+
+layout();
+preload(1);
+try{
+  if(!window.St||!St.PageFlip)throw new Error('StPageFlip did not load');
+  flip=new St.PageFlip(book,{width:620,height:877,size:'stretch',minWidth:100,maxWidth:1200,minHeight:100,maxHeight:1700,
+    showCover:true,maxShadowOpacity:0.45,mobileScrollSupport:false,usePortrait:true,autoSize:true,swipeDistance:30,flippingTime:700});
+  flip.loadFromHTML(document.querySelectorAll('#book .page'));
+  flip.on('flip',function(e){preload(e.data+1);upd()});
+  flip.on('changeOrientation',upd);
+  layout(); upd();
+  setTimeout(function(){var r=book.getBoundingClientRect();if(r.width<20||r.height<20)fallbackList('zero size book')},1500);
+}catch(e){fallbackList(e)}
+
+// Quick taps: StPageFlip ignores taps shorter than its swipe timeout, so handle them here.
+// Tap the right half to go forward and the left half to go back.
+var tp=null;
+book.addEventListener('touchstart',function(e){if(!flip||e.touches.length>1){tp=null;return}var t=e.changedTouches[0];tp={x:t.clientX,y:t.clientY,t:Date.now(),i:flip.getCurrentPageIndex()}},{passive:true});
+book.addEventListener('touchend',function(e){if(!flip||!tp)return;var t=e.changedTouches[0],d=tp;tp=null;
+  if(Date.now()-d.t>450||Math.abs(t.clientX-d.x)>10||Math.abs(t.clientY-d.y)>10)return;
+  setTimeout(function(){if(!flip||flip.getState()!=='read'||flip.getCurrentPageIndex()!==d.i)return;
+    var r=book.getBoundingClientRect();if(d.x<r.left+r.width/2)flip.flipPrev();else flip.flipNext()},90)},{passive:true});
+prev.onclick=function(){flip&&flip.flipPrev()};
+next.onclick=function(){flip&&flip.flipNext()};
+document.addEventListener('keydown',function(e){if(!flip)return;if(e.key==='ArrowLeft')flip.flipPrev();if(e.key==='ArrowRight')flip.flipNext();});
+
+var t=null;function relayout(){clearTimeout(t);t=setTimeout(layout,120)}
+window.addEventListener('resize',relayout);
+window.addEventListener('orientationchange',function(){setTimeout(layout,300)});
+if(window.visualViewport)visualViewport.addEventListener('resize',relayout);
+if(window.ResizeObserver)new ResizeObserver(relayout).observe(stage);
+
+// Fullscreen only where the API exists (not on iPhone Safari); otherwise the button stays hidden
+var root=document.documentElement, fs=document.getElementById('fs');
+var canFS=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!!(root.requestFullscreen||root.webkitRequestFullscreen);
+if(canFS){fs.hidden=false;fs.onclick=function(){var el=document.fullscreenElement||document.webkitFullscreenElement;
+  try{if(el){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{var p=(root.requestFullscreen||root.webkitRequestFullscreen).call(root);if(p&&p.catch)p.catch(function(){})}}catch(e){}}}
+window.__fb={get flip(){return flip},get size(){return size},get spread(){return spread}};
+})();
 </script>
 </body>
 </html>
